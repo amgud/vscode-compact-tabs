@@ -1,0 +1,17 @@
+{
+  "name": "vscode-compact-tabs",
+  "description": "Custom UI Style stylesheet that overlays the VS Code editor tab close button on top of the file icon.",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "generate": "bun generate.ts",
+    "validate": "bunx lightningcss-cli --minify tabs.css -o /dev/null && echo 'CSS valid'",
+    "check": "tsc --noEmit && bun run generate && bun run validate"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.6.0"
+  }
+}
