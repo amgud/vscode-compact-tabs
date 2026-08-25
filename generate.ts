@@ -28,7 +28,7 @@ const LEFT = `${TAB}.tab-actions-left:not(.sticky-compact)`;
 const PAD = 10;
 
 /** Core reduces tab padding to 5px when tabs can shrink. */
-const PAD_COMPACT = 5;
+const PAD_COMPACT = 10;
 
 /** Width of the file icon box: `.monaco-icon-label::before { width: 16px }`. */
 const ICON = 16;
@@ -81,6 +81,14 @@ const rules: Rule[] = [
       `${TAB}.sizing-fixed.tab-actions-left > .tab-fade`,
       `${TAB}.sizing-shrink.tab-actions-left > .tab-fade-hider`,
       `${TAB}.sizing-fixed.tab-actions-left > .tab-fade-hider`,
+    ],
+    style: { display: 'none' },
+  },
+  {
+    note: 'Kill the ::after pseudo-element on the label container that also draws a fade gradient on the right edge.',
+    selectors: [
+      `${TAB}.sizing-shrink.tab-actions-left > .tab-label > .monaco-icon-label-container::after`,
+      `${TAB}.sizing-fixed.tab-actions-left > .tab-label > .monaco-icon-label-container::after`,
     ],
     style: { display: 'none' },
   },
