@@ -75,8 +75,10 @@ const rules: Rule[] = [
     },
   },
   {
-    note: 'Drop the 5px spacer core reserves next to a left close button.',
+    note: 'Hide the truncation gradient and its spacer. The gradient is on .tab-fade; .tab-fade-hider is a 5px solid cover core adds beside a left close button.',
     selectors: [
+      `${TAB}.sizing-shrink.tab-actions-left > .tab-fade`,
+      `${TAB}.sizing-fixed.tab-actions-left > .tab-fade`,
       `${TAB}.sizing-shrink.tab-actions-left > .tab-fade-hider`,
       `${TAB}.sizing-fixed.tab-actions-left > .tab-fade-hider`,
     ],

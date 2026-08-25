@@ -1,0 +1,101 @@
+/* Undo the flex flip and restore the leading padding core zeroes out. */
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact) {
+  flex-direction: row;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Shrink and fixed sizing use tighter padding. */
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.tab-actions-left:not(.sticky-compact),
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.tab-actions-left:not(.sticky-compact) {
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+/* Core bumps fixed-sizing tabs to min-width 80px purely to fit a left close button. */
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.tab-actions-left:not(.sticky-compact) {
+  min-width: var(--tab-sizing-current-width,var(--tab-sizing-fixed-min-width,50px));
+}
+
+/* Hide the truncation gradient and its spacer. The gradient is on .tab-fade; .tab-fade-hider is a 5px solid cover core adds beside a left close button. */
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.tab-actions-left > .tab-fade,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.tab-actions-left > .tab-fade,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.tab-actions-left > .tab-fade-hider,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.tab-actions-left > .tab-fade-hider {
+  display: none;
+}
+
+/* Lift the action bar out of the flex row and park it over the icon box. Offset by INSET so the backplate is centred on the icon rather than the glyph. z-index 7 sits above .tab (0) and below .sticky-tab (8), matching core. */
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact) > .tab-actions {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8px;
+  width: 20px;
+  margin: 0;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Keep the overlay aligned with the tighter padding above. */
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-shrink.tab-actions-left:not(.sticky-compact) > .tab-actions,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.sizing-fixed.tab-actions-left:not(.sticky-compact) > .tab-actions {
+  left: 3px;
+}
+
+/* Collapse the 28px action column to the width of the backplate. */
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact) > .tab-actions > .monaco-action-bar {
+  width: 20px;
+}
+
+/* Size the glyph and give it a rounded backplate. content-box keeps the padding additive, so a 16px glyph yields a 20px box. Targets .action-label rather than the codicon class, which core recently renamed from codicon-close to codicon-close-small. */
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact) > .tab-actions .action-label.codicon {
+  box-sizing: content-box;
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  padding: 2px;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+/* Hover state for the button itself: subtle backplate plus a brighter glyph. */
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact) > .tab-actions .action-label.codicon:hover {
+  background-color: var(--vscode-toolbar-hoverBackground);
+  color: var(--vscode-tab-activeForeground,var(--vscode-foreground));
+}
+
+/* Hide the file icon whenever the action bar is showing. visibility rather than display keeps the 16px box so the label never shifts sideways. */
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact).has-icon:hover > .monaco-icon-label::before,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact).has-icon.dirty > .monaco-icon-label::before,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact).has-icon.sticky:not(.pinned-action-off) > .monaco-icon-label::before,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact).has-icon:has(> .tab-actions .action-label:focus) > .monaco-icon-label::before,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact).has-icon:hover > .monaco-icon-label > .monaco-icon-label-iconpath,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact).has-icon.dirty > .monaco-icon-label > .monaco-icon-label-iconpath,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact).has-icon.sticky:not(.pinned-action-off) > .monaco-icon-label > .monaco-icon-label-iconpath,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact).has-icon:has(> .tab-actions .action-label:focus) > .monaco-icon-label > .monaco-icon-label-iconpath {
+  visibility: hidden;
+}
+
+/* Core pins the close button to opacity 1 on the active tab; keep it hidden until hover. Deliberately omits :not(.sticky-compact) so it stays one class LESS specific than the restore rule below, making key order irrelevant. High contrast themes inject their own opacity: 1 !important, hence the !important. */
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left.active > .tab-actions .action-label {
+  opacity: 0 !important;
+}
+
+/* States that convey information rather than an affordance stay visible. */
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact):hover > .tab-actions .action-label,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact).dirty > .tab-actions .action-label,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact).sticky:not(.pinned-action-off) > .tab-actions .action-label,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact) > .tab-actions .action-label:focus {
+  opacity: 1 !important;
+}
+
+/* Only accept clicks once the button is actually visible. */
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact):not(.close-action-off):hover > .tab-actions,
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left:not(.sticky-compact):not(.close-action-off):focus-within > .tab-actions {
+  pointer-events: auto;
+}
