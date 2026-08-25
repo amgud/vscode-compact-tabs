@@ -3,8 +3,8 @@
  * on top of the file icon when `workbench.editor.tabActionLocation` is `"left"`.
  *
  * Outputs:
- *   settings.json - paste into VS Code user settings
- *   tabs.css      - the same rules, readable, for reference and debugging
+ *   dist/settings.json - paste into VS Code user settings
+ *   dist/tabs.css      - the same rules, readable, for reference and debugging
  *
  * Run with: bun run generate
  */
@@ -193,9 +193,9 @@ const css = rules
   .join('\n\n');
 
 await write(
-  'settings.json',
+  'dist/settings.json',
   `${JSON.stringify({ 'custom-ui-style.stylesheet': stylesheet }, null, 2)}\n`
 );
-await write('tabs.css', `${css}\n`);
+await write('dist/tabs.css', `${css}\n`);
 
-console.log(`Wrote settings.json and tabs.css (${rules.length} rules)`);
+console.log(`Wrote dist/settings.json and dist/tabs.css (${rules.length} rules)`);
