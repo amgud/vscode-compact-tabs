@@ -11,18 +11,25 @@
 
 import { write } from 'bun';
 
-/** Base selector for a single editor tab. */
+/** Base selector for a single editor tab (classic chrome). */
 const TAB =
   '.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab';
 
 /**
- * Tabs that render their actions on the left.
+ * Classic tabs that render their actions on the left.
  *
- * `:not(.modern-ui-tabs)` in TAB excludes VS Code's Modern UI tab theme, which already
- * positions `.tab-actions` absolutely with its own spacing scale. It also adds a class to
- * the specificity, which every rule here relies on to outweigh the core rule it overrides.
+ * `:not(.modern-ui-tabs)` excludes VS Code's Modern UI tab theme, which has its own
+ * spacing scale. `.modern-ui-tabs` adds a class to the specificity, which every rule
+ * here relies on to outweigh the core rule it overrides.
  */
 const LEFT = `${TAB}.tab-actions-left:not(.sticky-compact)`;
+
+/** Base selector for a Modern UI tab. */
+const MODERN_TAB =
+  '.monaco-workbench.modern-ui-tabs .part.editor > .content .editor-group-container > .title .tabs-container > .tab';
+
+/** Modern UI tabs that render their actions on the left. */
+const MODERN_LEFT = `${MODERN_TAB}.tab-actions-left:not(.sticky-compact)`;
 
 /** Matches core's `.tab { padding-left: 10px }`. */
 const PAD = 10;
@@ -56,6 +63,16 @@ const rules: Rule[] = [
     },
   },
   {
+    note: 'Same for Modern UI; !important overrides its built-in padding-left: 28px !important.',
+    selectors: [MODERN_LEFT],
+    style: {
+      'flex-direction': 'row',
+      position: 'relative',
+      'padding-left': `${PAD}px !important`,
+      'padding-right': `${PAD}px !important`,
+    },
+  },
+  {
     note: 'Shrink and fixed sizing use tighter padding.',
     selectors: [
       `${TAB}.sizing-shrink.tab-actions-left:not(.sticky-compact)`,
@@ -67,8 +84,22 @@ const rules: Rule[] = [
     },
   },
   {
+    note: 'Modern UI shrink/fixed padding override.',
+    selectors: [
+      `${MODERN_TAB}.sizing-shrink.tab-actions-left:not(.sticky-compact)`,
+      `${MODERN_TAB}.sizing-fixed.tab-actions-left:not(.sticky-compact)`,
+    ],
+    style: {
+      'padding-left': `${PAD_COMPACT}px !important`,
+      'padding-right': `${PAD_COMPACT}px !important`,
+    },
+  },
+  {
     note: 'Core bumps fixed-sizing tabs to min-width 80px purely to fit a left close button.',
-    selectors: [`${TAB}.sizing-fixed.tab-actions-left:not(.sticky-compact)`],
+    selectors: [
+      `${TAB}.sizing-fixed.tab-actions-left:not(.sticky-compact)`,
+      `${MODERN_TAB}.sizing-fixed.tab-actions-left:not(.sticky-compact)`,
+    ],
     style: {
       'min-width':
         'var(--tab-sizing-current-width,var(--tab-sizing-fixed-min-width,50px))',
@@ -81,6 +112,10 @@ const rules: Rule[] = [
       `${TAB}.sizing-fixed.tab-actions-left > .tab-fade`,
       `${TAB}.sizing-shrink.tab-actions-left > .tab-fade-hider`,
       `${TAB}.sizing-fixed.tab-actions-left > .tab-fade-hider`,
+      `${MODERN_TAB}.sizing-shrink.tab-actions-left > .tab-fade`,
+      `${MODERN_TAB}.sizing-fixed.tab-actions-left > .tab-fade`,
+      `${MODERN_TAB}.sizing-shrink.tab-actions-left > .tab-fade-hider`,
+      `${MODERN_TAB}.sizing-fixed.tab-actions-left > .tab-fade-hider`,
     ],
     style: { display: 'none' },
   },
@@ -89,6 +124,8 @@ const rules: Rule[] = [
     selectors: [
       `${TAB}.sizing-shrink.tab-actions-left > .tab-label > .monaco-icon-label-container::after`,
       `${TAB}.sizing-fixed.tab-actions-left > .tab-label > .monaco-icon-label-container::after`,
+      `${MODERN_TAB}.sizing-shrink.tab-actions-left > .tab-label > .monaco-icon-label-container::after`,
+      `${MODERN_TAB}.sizing-fixed.tab-actions-left > .tab-label > .monaco-icon-label-container::after`,
     ],
     style: { display: 'none' },
   },
@@ -111,6 +148,25 @@ const rules: Rule[] = [
     },
   },
   {
+    note: 'Same overlay for Modern UI; !important overrides its built-in tab-actions positioning.',
+    selectors: [`${MODERN_LEFT} > .tab-actions`],
+    style: {
+      position: 'absolute !important',
+      top: '0 !important',
+      bottom: '0 !important',
+      left: `${PAD - INSET}px !important`,
+      right: 'auto !important',
+      width: `${BUTTON}px !important`,
+      margin: '0 !important',
+      'z-index': '7',
+      display: 'flex',
+      'align-items': 'center',
+      'justify-content': 'center',
+      overflow: 'visible',
+      'pointer-events': 'none',
+    },
+  },
+  {
     note: 'Keep the overlay aligned with the tighter padding above.',
     selectors: [
       `${TAB}.sizing-shrink.tab-actions-left:not(.sticky-compact) > .tab-actions`,
@@ -119,13 +175,27 @@ const rules: Rule[] = [
     style: { left: `${PAD_COMPACT - INSET}px` },
   },
   {
+    note: 'Modern UI shrink/fixed overlay alignment.',
+    selectors: [
+      `${MODERN_TAB}.sizing-shrink.tab-actions-left:not(.sticky-compact) > .tab-actions`,
+      `${MODERN_TAB}.sizing-fixed.tab-actions-left:not(.sticky-compact) > .tab-actions`,
+    ],
+    style: { left: `${PAD_COMPACT - INSET}px !important` },
+  },
+  {
     note: 'Collapse the 28px action column to the width of the backplate.',
-    selectors: [`${LEFT} > .tab-actions > .monaco-action-bar`],
+    selectors: [
+      `${LEFT} > .tab-actions > .monaco-action-bar`,
+      `${MODERN_LEFT} > .tab-actions > .monaco-action-bar`,
+    ],
     style: { width: `${BUTTON}px` },
   },
   {
     note: 'Size the glyph and give it a rounded backplate. content-box keeps the padding additive, so a 16px glyph yields a 20px box. Targets .action-label rather than the codicon class, which core recently renamed from codicon-close to codicon-close-small.',
-    selectors: [`${LEFT} > .tab-actions .action-label.codicon`],
+    selectors: [
+      `${LEFT} > .tab-actions .action-label.codicon`,
+      `${MODERN_LEFT} > .tab-actions .action-label.codicon`,
+    ],
     style: {
       'box-sizing': 'content-box',
       width: `${ICON}px`,
@@ -138,7 +208,10 @@ const rules: Rule[] = [
   },
   {
     note: 'Hover state for the button itself: subtle backplate plus a brighter glyph.',
-    selectors: [`${LEFT} > .tab-actions .action-label.codicon:hover`],
+    selectors: [
+      `${LEFT} > .tab-actions .action-label.codicon:hover`,
+      `${MODERN_LEFT} > .tab-actions .action-label.codicon:hover`,
+    ],
     style: {
       'background-color': 'var(--vscode-toolbar-hoverBackground)',
       color: 'var(--vscode-tab-activeForeground,var(--vscode-foreground))',
@@ -155,12 +228,23 @@ const rules: Rule[] = [
       `${LEFT}.has-icon.dirty > .monaco-icon-label > .monaco-icon-label-iconpath`,
       `${LEFT}.has-icon.sticky:not(.pinned-action-off) > .monaco-icon-label > .monaco-icon-label-iconpath`,
       `${LEFT}.has-icon:has(> .tab-actions .action-label:focus) > .monaco-icon-label > .monaco-icon-label-iconpath`,
+      `${MODERN_LEFT}.has-icon:hover > .monaco-icon-label::before`,
+      `${MODERN_LEFT}.has-icon.dirty > .monaco-icon-label::before`,
+      `${MODERN_LEFT}.has-icon.sticky:not(.pinned-action-off) > .monaco-icon-label::before`,
+      `${MODERN_LEFT}.has-icon:has(> .tab-actions .action-label:focus) > .monaco-icon-label::before`,
+      `${MODERN_LEFT}.has-icon:hover > .monaco-icon-label > .monaco-icon-label-iconpath`,
+      `${MODERN_LEFT}.has-icon.dirty > .monaco-icon-label > .monaco-icon-label-iconpath`,
+      `${MODERN_LEFT}.has-icon.sticky:not(.pinned-action-off) > .monaco-icon-label > .monaco-icon-label-iconpath`,
+      `${MODERN_LEFT}.has-icon:has(> .tab-actions .action-label:focus) > .monaco-icon-label > .monaco-icon-label-iconpath`,
     ],
     style: { visibility: 'hidden' },
   },
   {
     note: 'Core pins the close button to opacity 1 on the active tab; keep it hidden until hover. Deliberately omits :not(.sticky-compact) so it stays one class LESS specific than the restore rule below, making key order irrelevant. High contrast themes inject their own opacity: 1 !important, hence the !important.',
-    selectors: [`${TAB}.tab-actions-left.active > .tab-actions .action-label`],
+    selectors: [
+      `${TAB}.tab-actions-left.active > .tab-actions .action-label`,
+      `${MODERN_TAB}.tab-actions-left.active > .tab-actions .action-label`,
+    ],
     style: { opacity: '0 !important' },
   },
   {
@@ -170,6 +254,10 @@ const rules: Rule[] = [
       `${LEFT}.dirty > .tab-actions .action-label`,
       `${LEFT}.sticky:not(.pinned-action-off) > .tab-actions .action-label`,
       `${LEFT} > .tab-actions .action-label:focus`,
+      `${MODERN_LEFT}:hover > .tab-actions .action-label`,
+      `${MODERN_LEFT}.dirty > .tab-actions .action-label`,
+      `${MODERN_LEFT}.sticky:not(.pinned-action-off) > .tab-actions .action-label`,
+      `${MODERN_LEFT} > .tab-actions .action-label:focus`,
     ],
     style: { opacity: '1 !important' },
   },
@@ -178,6 +266,8 @@ const rules: Rule[] = [
     selectors: [
       `${LEFT}:not(.close-action-off):hover > .tab-actions`,
       `${LEFT}:not(.close-action-off):focus-within > .tab-actions`,
+      `${MODERN_LEFT}:not(.close-action-off):hover > .tab-actions`,
+      `${MODERN_LEFT}:not(.close-action-off):focus-within > .tab-actions`,
     ],
     style: { 'pointer-events': 'auto' },
   },
