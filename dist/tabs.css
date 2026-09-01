@@ -144,8 +144,12 @@
 }
 
 /* Core pins the close button to opacity 1 on the active tab; keep it hidden until hover. Deliberately omits :not(.sticky-compact) so it stays one class LESS specific than the restore rule below, making key order irrelevant. High contrast themes inject their own opacity: 1 !important, hence the !important. */
-.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left.active > .tab-actions .action-label,
-.monaco-workbench.modern-ui-tabs .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left.active > .tab-actions .action-label {
+.monaco-workbench:not(.modern-ui-tabs) .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left.active > .tab-actions .action-label {
+  opacity: 0 !important;
+}
+
+/* Modern UI shows the close button on all tabs; hide it unconditionally and let the restore rule below bring it back on hover/dirty/sticky/focus. */
+.monaco-workbench.modern-ui-tabs .part.editor > .content .editor-group-container > .title .tabs-container > .tab.tab-actions-left > .tab-actions .action-label {
   opacity: 0 !important;
 }
 

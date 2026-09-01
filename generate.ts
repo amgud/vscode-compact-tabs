@@ -241,10 +241,12 @@ const rules: Rule[] = [
   },
   {
     note: 'Core pins the close button to opacity 1 on the active tab; keep it hidden until hover. Deliberately omits :not(.sticky-compact) so it stays one class LESS specific than the restore rule below, making key order irrelevant. High contrast themes inject their own opacity: 1 !important, hence the !important.',
-    selectors: [
-      `${TAB}.tab-actions-left.active > .tab-actions .action-label`,
-      `${MODERN_TAB}.tab-actions-left.active > .tab-actions .action-label`,
-    ],
+    selectors: [`${TAB}.tab-actions-left.active > .tab-actions .action-label`],
+    style: { opacity: '0 !important' },
+  },
+  {
+    note: 'Modern UI shows the close button on all tabs; hide it unconditionally and let the restore rule below bring it back on hover/dirty/sticky/focus.',
+    selectors: [`${MODERN_TAB}.tab-actions-left > .tab-actions .action-label`],
     style: { opacity: '0 !important' },
   },
   {
